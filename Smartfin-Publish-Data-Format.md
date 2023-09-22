@@ -72,6 +72,7 @@ The 20 bit Data Block Time field represents the time in tenths of a second since
 | Payload Offset | Description     | Type |
 |----------------|-----------------|------|
 | 0x00           | Raw Temperature | >S16 |
+
 There are two temperature sensor sources.  If the temperature source is from the IMU, then the scaled temperature can be retrieved with RAW_TEMP / 333.87 + 21.0.  Otherwise, the scaled temperature can be retrieved with RAW_TEMP / 128.0.
 
 If the temperature is < 0, then the water detect pin did not detect water, and the real temperature in degrees C is SCALED_TEMP + 100.  Otherwise, the water detect pin did detect water, and the real temperature in degrees C is SCALED_TEMP.
