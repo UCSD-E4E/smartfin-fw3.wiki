@@ -34,3 +34,16 @@ In order for this to work, we need to retain a sequential record of sessions, ir
 
 # Data Layout
 Since there are other files and directories inside the the Tracker SoM's filesystem, all data for the Smartfin MUST be stored in `/data/`.  The Recorder is responsible for ensuring that this directory exists on initialization.
+
+We use Unix filesystem conventions - any file starting '.' will be considered hidden, and does not count towards committed data.
+
+We will use the following special files for nonvolatile storage:
+- `.metadata` - this file will store the 32-bit timestamp for each dataset
+
+## Metadata File
+| Offset    | Description     | Type      |
+|-----------|-----------------|-----------|
+| 0x00      | Next Data Index | U32       |
+| 0x04      | Table Size (N)  | U32       |
+| 0x08      | Timestamp Table | U32[N][2] |
+| 0x08 + 8N |                 |           |
