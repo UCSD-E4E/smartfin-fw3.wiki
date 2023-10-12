@@ -32,6 +32,8 @@ int Recorder::put_data(T& data);
 
 In order for this to work, we need to retain a sequential record of sessions, irrespective of name.  This is important since there is no guarantee that any session will have a name, since the names are based on GPS time (which in certain cases may never occur).  In order to maintain power fail-safe, the naming metadata must be kept in a separate file (most filesystems do not permit renaming a file while it it open).  Since the only dynamic metadata required to generate the filename is time, we can retain this as a 32-bit UTC timestamp for each file.  If the GPS time is not known, we record it as 0 (1970-01-01T00:00-00:00).
 
+The Recorder will not pad files to be multiples of packet length.  Instead, partial packets will be partial.
+
 # Data Layout
 Since there are other files and directories inside the the Tracker SoM's filesystem, all data for the Smartfin MUST be stored in `/data/`.  The Recorder is responsible for ensuring that this directory exists on initialization.
 
