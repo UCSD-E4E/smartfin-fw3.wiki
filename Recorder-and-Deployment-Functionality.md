@@ -51,6 +51,6 @@ We will use the following special files for nonvolatile storage:
 | 0x08 + 8N |                 |           |
 
 # Naming
-If the start time for the session is known, then the session name generated will be "Sfin-{device_id}-{timestamp}-{packet_num}". The timestamp will be "%y%m%d-%H%M%S", using the Python3 datetime.strftime format behavior.
+If the start time for the session is known, then the session name generated will be "Sfin-{device_id}-{timestamp}-{packet_num}". The timestamp will be "%y%m%d-%H%M%S", using the Python3 datetime.strftime format behavior, in the UTC timezone.
 
 If the start time for the session is not known, then the timestamp will instead be the sequence number of that session as `08d`.
