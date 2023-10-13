@@ -13,6 +13,29 @@ Packets MUST NOT exceed 496 bytes due to the limitation of the Particle publish 
 Packets MUST consist of concatenated ensembles followed by zero padding to reach the 496 byte packet size.
 
 Each ensemble MUST consist of a three byte (24-bit) header denoting the ensemble type and time followed by a variable length payload.  Ensemble types are defined below.
+
+# Integer Types
+| Type | Length (bytes) | Description                    | Byte Endianness |
+|------|----------------|--------------------------------|-----------------|
+| U8   | 1              | Unsigned 8 bit integer         | Little/Big      |
+| <U16 | 2              | Unsigned 16 bit integer        | Little          |
+| <U32 | 4              | Unsigned 32 bit integer        | Little          |
+| <U64 | 8              | Unsigned 64 bit integer        | Little          |
+| S8   | 1              | Signed 8 bit integer           | Little/Big      |
+| <S16 | 2              | Signed 16 bit integer          | Little          |
+| <S32 | 4              | Signed 32 bit integer          | Little          |
+| <S64 | 8              | Signed 64 bit integer          | Little          |
+| F32  | 4              | IEEE single precision float    |                 |
+| F64  | 8              | IEEE double precision float    |                 |
+| C[N] | N              | N-array of signed 8-bit chars  |                 |
+| B[N] | N              | N-array of unsigned 8-bit ints |                 |
+| >U16 | 2              | Unsigned 16 bit integer        | Big             |
+| >U32 | 4              | Unsigned 32 bit integer        | Big             |
+| >U64 | 8              | Unsigned 64 bit integer        | Big             |
+| >S16 | 2              | Signed 16 bit integer          | Big             |
+| >S32 | 4              | Signed 32 bit integer          | Big             |
+| >S64 | 8              | Signed 64 bit integer          | Big             |
+
 # Ensemble Header
 | Message Offset | Description        | Type |
 |----------------|--------------------|------|
@@ -45,28 +68,6 @@ The 20 bit Data Block Time field represents the time in tenths of a second since
 | Temperature + IMUx3       | 10          | 20                  |
 | Temperature + IMUx3 + GPS | 11          | 28                  |
 | Text                      | 15          | Variable            |
-
-# Integer Types
-| Type | Length (bytes) | Description                    | Byte Endianness |
-|------|----------------|--------------------------------|-----------------|
-| U8   | 1              | Unsigned 8 bit integer         | Little/Big      |
-| <U16 | 2              | Unsigned 16 bit integer        | Little          |
-| <U32 | 4              | Unsigned 32 bit integer        | Little          |
-| <U64 | 8              | Unsigned 64 bit integer        | Little          |
-| S8   | 1              | Signed 8 bit integer           | Little/Big      |
-| <S16 | 2              | Signed 16 bit integer          | Little          |
-| <S32 | 4              | Signed 32 bit integer          | Little          |
-| <S64 | 8              | Signed 64 bit integer          | Little          |
-| F32  | 4              | IEEE single precision float    |                 |
-| F64  | 8              | IEEE double precision float    |                 |
-| C[N] | N              | N-array of signed 8-bit chars  |                 |
-| B[N] | N              | N-array of unsigned 8-bit ints |                 |
-| >U16 | 2              | Unsigned 16 bit integer        | Big             |
-| >U32 | 4              | Unsigned 32 bit integer        | Big             |
-| >U64 | 8              | Unsigned 64 bit integer        | Big             |
-| >S16 | 2              | Signed 16 bit integer          | Big             |
-| >S32 | 4              | Signed 32 bit integer          | Big             |
-| >S64 | 8              | Signed 64 bit integer          | Big             |
 
 ## Temperature (0x01)
 | Payload Offset | Description     | Type |
