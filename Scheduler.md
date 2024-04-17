@@ -9,6 +9,7 @@ The schedule will be defined as a static table in RAM.  Each element in the tabl
 - Total Ensembles (how many ensembles to emit per deployment)
 - Initialization Function
 - Measurement Function
+- Processing Function
 - state information (last measurement timestamp, deployment start timestamp, measurement/ensemble counter, ensemble buffer, etc.)
 
 The scheduling module will also provide two functions:
@@ -24,3 +25,21 @@ Currently, the logic as implemented in https://github.com/UCSD-E4E/smartfin-fw2/
 The original logic as implemented in https://github.com/UCSD-E4E/smartfin-fw/blob/159aee826ef3426e9f5db051da91fcaa677a1cc4/src/util.h#L11 prioritizes the interval from the initial measurements.  That is, if the previous measurement was late, subsequent measurements will continue to be timed from the initial measurement.
 
 Analysis in https://github.com/UCSD-E4E/smartfin-fw3/blob/main/docs/sampling_algorithm.ipynb shows that the original logic (labeled Increment) introduces fewer spectral artifacts in the sampled signal, and should be used.
+
+Some thought needs to be put into the scheduler design depending on whether this is done in a single-threaded or multi-threaded context.  Processing functions may be required if we need to do on-board spectral analysis, multi-measurement averaging, etc.  For initial MVP, we can assume trivial or no processing required for any given ensemble.  However, future product revisions may require complex processing.  In this case, complex processing may take up more time than is available between measurements.  As a result, single-threaded schedule execution is not practical, and multi-threaded schedule execution is required.
+
+Even in a single-threaded environment, there exists the possibility that multiple ensemble measurements may be scheduled for the same time slice.  It is also equally possible that a single sensor measurement may be scheduled for a time slice that serves multiple ensembles.  In the version 2 logic, these are ignored, and sequential measurements are taken depending on the table priority.
+
+The elegant solution is to do schedule execution and sensor timing in a multi-threaded context.  In principle, you would have the following threads:
+1. Scheduler (Priority 1)
+2. Sensor 1 Acquisition (Priority 2)
+3. Sensor 2 Acquisition (Priority 2)
+4. Sensor N Acquisition (Priority 2)
+5. Ensemble 1 Accumulator (Priority 3)
+6. Ensemble 2 Accumulator (Priority 3)
+7. Ensemble M Accumulator (Priority 3)
+8. Ensemble 1 Processor (Priority 4)
+9. Ensemble 2 Processor (Priority 4)
+10. Ensemble M Processor (Priority 4)
+
+Having the ensemble accumulator and processor in separate threads allows us to delay ensemble processing and allows the thread scheduler to better interleave processing vs idle time.  However, this has the side effect of allowing ensembles scheduled in proximity to one another to come out of order.  It will be critical that all ensembles retain internal independent timestamps to allow proper resequencing.  The other option is to enable the Recorder to be aware of ensembles as well as the schedule, and be able to reorder ensembles, however, a stalled ensemble pipeline will then result in the Recorder backing up and possibly overflowing the buffer.
