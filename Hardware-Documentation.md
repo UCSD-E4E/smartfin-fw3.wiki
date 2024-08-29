@@ -13,8 +13,13 @@ Below is the full development board assembly, with GPS, Particle board, IMU, and
 
 ## Datasheets and Libraries
 [IMU Hardware Datasheet](https://invensense.tdk.com/wp-content/uploads/2024/03/DS-000189-ICM-20948-v1.6.pdf)
+
 [IMU Sparkfun Arduino Library](https://github.com/sparkfun/SparkFun_ICM-20948_ArduinoLibrary/tree/main)
+
 [IMU Firmware & Register Datasheet](https://www.cdiweb.com/datasheets/invensense/application_note-programming_sequence_for_dmp_hw_functions_icm_20648.pdf)
+
 [IMU InvenSense DMP Readme (SparkFun)](https://github.com/sparkfun/SparkFun_ICM-20948_ArduinoLibrary/blob/main/DMP.md)
+
 [Temperature Sensor Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/max31725-max31726.pdf)
+
 [GPS Module](https://github.com/particle-iot/gps-ublox/tree/main)
