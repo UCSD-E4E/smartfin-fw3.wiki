@@ -47,3 +47,38 @@ All data collection files are in the SRC file in the repo, broken up by individu
 * ‘q’ exits the menu
 
 
+## PCB Hardware Testing
+
+To test the PCB, we followed this procedure:
+
+* connect to a controlled power supply which is current restricted
+* Use the current source in Sealab with a digital display
+* Make sure that amperage starts high and goes low
+* Voltage should go directly up, then stay high and constant at 5V
+* Don’t switch up GND and VBUS
+* Plug into the computer and power it on, it should enumerate as a USB device
+* If it doesn't show up, swap D+ and D-. If it still doesn't, there's a bigger issue.
+
+For full documentation of the results of PCB testing, see hardware change Wiki [here](https://github.com/UCSD-E4E/smartfin-pcba-v3/wiki).
+
+## Activating Board
+* On plugin, PCB loaded and turned on with a blink program with blue offboard LED (D1), began blinking on USB connection and registered as a USB device with Ubuntu laptops. 
+* Boots in listening mode. Must manually use the SN, DevID, ICCID, or IMEI codes to activate the particle device in the particle dashboard. This will automatically activate an additional SIM card. 
+* Activate SIM card and connect to cellular. This process should have a green LED. 
+* Flash code. This should result in a flashing green light and a flashing yellow light which implies DFU mode.
+* A solid yellow light means the device flashing has failed.
+
+## PCB Software Testing
+Imu - times out with no response during whoamitest
+wire.requestFrom
+
+* Solution: Must uncomment line 29, ICM_20948_C.h
+
+DMP did not give us accurate information, all values were random, and unreasonable
+
+* Fix: Eliminated delay, in order to read directly from the correct FIFO registers immediately
+* Result: more accurate DMP data, but uncalibrated. 
+
+DMP Accuracy does not give us consistent numbers → outputs garbage but garbage doesn’t change 
+* Fix: matched up unions, moved accuracy header comparison to a separate function in order to get lined up union checks.
+
