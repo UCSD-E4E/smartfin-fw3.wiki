@@ -89,5 +89,5 @@ Calibration of IMU using the ACCEL_CAL_RATE, ACCEL_ALPHA RATE, & ACCEL_A_VAR reg
 
 To implement calibration, the functions `ICM_20948_Status_e writeDMPmems(unsigned short reg, unsigned int length, const unsigned char *data)` and `ICM_20948_Status_e readDMPmems(unsigned short reg, unsigned int length, unsigned char *data)` will likely need to be used. 
 
-The [IMU Hardware and & Register Datasheet](https://www.cdiweb.com/datasheets/invensense/application_note-programming_sequence_for_dmp_hw_functions_icm_20648.pdf) will be useful for this firmware development process.
+The [IMU Firmware and & Register Datasheet](https://www.cdiweb.com/datasheets/invensense/application_note-programming_sequence_for_dmp_hw_functions_icm_20648.pdf) will be useful for this firmware development process.
 
