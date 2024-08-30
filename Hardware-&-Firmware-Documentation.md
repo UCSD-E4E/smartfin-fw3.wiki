@@ -73,7 +73,7 @@ IMU times out with no response during whoamitest, wire.requestFrom
 
 * Solution: Must uncomment line 29, ICM_20948_C.h
 
-DMP did not give us accurate information, all values were random, and unreasonable
+Sampling DMP with delay resulting in No FIFO Data Available error, so all values were random since not correctly reading the packet
 
 * Fix: Eliminated delay before reading, to read directly from the correct FIFO registers
 * Result: more accurate DMP data, but uncalibrated. 
