@@ -59,7 +59,7 @@ To test the PCB, we followed this procedure:
 * Plug into the computer and power it on, it should enumerate as a USB device
 * If it doesn't show up in listed USB devices, swap D+ and D-. If it still doesn't, there's a bigger issue.
 
-For full documentation of the results of PCB testing, see the hardware changes Wiki [here](https://github.com/UCSD-E4E/smartfin-pcba-v3/wiki).
+For full documentation of the results of PCB testing, see the hardware changes Wiki [here](https://github.com/UCSD-E4E/smartfin-pcba-v3/wiki/XA0-HW-Mods).
 
 ## Activating Board
 * On plugin, PCB loaded and turned on with a blink program with blue offboard LED (D1), began blinking on USB connection and registered as a USB device with Ubuntu laptops. 
