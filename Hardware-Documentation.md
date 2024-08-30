@@ -69,8 +69,7 @@ For full documentation of the results of PCB testing, see hardware change Wiki [
 * A solid yellow light means the device flashing has failed.
 
 ## PCB Software Testing
-Imu - times out with no response during whoamitest
-wire.requestFrom
+Imu - times out with no response during whoamitest, wire.requestFrom
 
 * Solution: Must uncomment line 29, ICM_20948_C.h
 
