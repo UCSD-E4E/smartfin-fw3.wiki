@@ -69,15 +69,25 @@ For full documentation of the results of PCB testing, see hardware change Wiki [
 * A solid yellow light means the device flashing has failed.
 
 ## PCB Software Testing
-Imu - times out with no response during whoamitest, wire.requestFrom
+IMU times out with no response during whoamitest, wire.requestFrom
 
 * Solution: Must uncomment line 29, ICM_20948_C.h
 
 DMP did not give us accurate information, all values were random, and unreasonable
 
-* Fix: Eliminated delay, in order to read directly from the correct FIFO registers immediately
+* Fix: Eliminated delay before reading, to read directly from the correct FIFO registers
 * Result: more accurate DMP data, but uncalibrated. 
 
 DMP Accuracy does not give us consistent numbers → outputs garbage but garbage doesn’t change 
-* Fix: matched up unions, moved accuracy header comparison to a separate function in order to get lined up union checks.
+* Fix: matched up unions, moved accuracy header comparison to a separate function to get lined up union checks.
+* Issue: Registers for accuracy are entirely separate from registers for acceleration. More work needs to be done to get accuracy. 
+
+
+# Next Firmware Steps
+
+Calibration of IMU using the ACCEL_CAL_RATE, ACCEL_ALPHA RATE, & ACCEL_A_VAR registers still needs to be done. There are ongoing issues with this use case, and a helpful thread with the SparkFun representatives can be found [here](https://github.com/sparkfun/SparkFun_ICM-20948_ArduinoLibrary/issues/50).
+
+To implement calibration, the functions `ICM_20948_Status_e writeDMPmems(unsigned short reg, unsigned int length, const unsigned char *data)` and `ICM_20948_Status_e readDMPmems(unsigned short reg, unsigned int length, unsigned char *data)` will likely need to be used. 
+
+The [IMU Hardware and & Register Datasheet](https://www.cdiweb.com/datasheets/invensense/application_note-programming_sequence_for_dmp_hw_functions_icm_20648.pdf) will be useful for this firmware development process.
 
