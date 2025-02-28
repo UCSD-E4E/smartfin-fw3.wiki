@@ -15,16 +15,16 @@
 - Tracker SOM Eval Board J8 Connected
 - Tracker SOM Eval Board J9 Connected
 - Tracker SOM Eval Board J3 3v3 to
-    - 4 pin Smartfin Temperature Sensor J4.1
+    - 4 pin Smartfin Temperature Sensor VCC
     - TDK 20948 Development Kit CN3.10
 - Tracker SOM Eval Board J3 GND to
-    - 4 pin Smartfin Temperature Sensor J4.4
+    - 4 pin Smartfin Temperature Sensor GND
     - TDK 20948 Development Kit CN3.9
 - Tracker SOM Eval Board J3 A0 to
-    - 4 pin Smartfin Temperature Sensor J4.2
+    - 4 pin Smartfin Temperature Sensor SDA
     - TDK 20948 Development Kit CN3.4
 - Tracker SOM Eval Board J3 A1 to
-    - 4 pin Smartfin Temperature Sensor J4.3
+    - 4 pin Smartfin Temperature Sensor SCL
     - TDK 20948 Development Kit CN3.6
 - Tracker SOM Eval Board J3 A4 to 3v3
 - Tracker SOM Eval Board J3 A6 to GND
