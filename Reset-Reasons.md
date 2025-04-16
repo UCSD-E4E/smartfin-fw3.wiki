@@ -18,3 +18,26 @@
 | 0x96     | 150      | RESET_REASON_CONFIG_UPDATE    | Reset to apply configuration changes.       |
 
 See https://docs.particle.io/reference/device-os/api/system-calls/reset-reason/#reset-reason
+
+# Panic Codes
+These will be stored in Reset Reason Data
+
+Numeric value | Constant
+-- | --
+1 | HardFault
+2 | NMIFault
+3 | MemManage
+4 | BusFault
+5 | UsageFault
+6 | InvalidLenth
+7 | Exit
+8 | OutOfHeap
+9 | SPIOverRun
+10 | AssertionFailure
+11 | InvalidCase
+12 | PureVirtualCall
+13 | StackOverflow
+14 | HeapError
+15 | SecureFault
+
+See https://docs.particle.io/reference/device-os/api/system-calls/reset-reason/#resetreasondata-system
