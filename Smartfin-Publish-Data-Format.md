@@ -181,6 +181,25 @@ See Data ID 0x01 and 0x09 for descriptions of data fields.
 
 See Data ID 0x01 and 0x09 for descriptions of temperature and IMU data fields.
 
+## High Data Rate IMU (0x0C)
+| Payload Offset | Description               | Type |
+|----------------|---------------------------|------|
+| 0x00           | X Acceleration (Q14)      | >S16 |
+| 0x02           | Y Acceleration (Q14)      | >S16 |
+| 0x04           | Z Acceleration (Q14)      | >S16 |
+| 0x06           | X Angular Velocity (Q7)   | >S16 |
+| 0x08           | Y Angular Velocity (Q7)   | >S16 |
+| 0x0a           | Z Angular Velocity (Q7)   | >S16 |
+| 0x0c           | X Magnetic Field (Q3)     | >S16 |
+| 0x0e           | Y Magnetic Field (Q3)     | >S16 |
+| 0x10           | Z Magnetic Field (Q3)     | >S16 |
+
+Accelerations are in m/s^2 scaled to Q14 (scaled up by 16384). ACC = SCALED_ACC / 16384.
+
+Angular velocity in degrees per second scaled to Q7 (scaled up by 128). ANG_VEL = SCALED_ANG_VEL / 128.
+
+Magnetic field in uT scaled to Q3 (scaled up by 8). MAG = SCALED_MAG / 8.
+
 ## Text (0x0F)
 | Payload Offset | Description       | Type |
 |----------------|-------------------|------|
