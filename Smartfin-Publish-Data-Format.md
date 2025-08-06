@@ -50,6 +50,10 @@ Bitwise, this is as follows:
 ## Ensemble Type/Time LSB
 The data type lives in the least significant 4 bits of the first byte.  The most significant 4 bits of the first byte are the most significant 4 bits of the time field.
 
+Bitwise, this is as follows:
+- 19:16 - Time LSB
+- 15:0 - Time MSB
+
 ## Ensemble Block Time
 The 20 bit Data Block Time field represents the time in tenths of a second since the start of the recording.
 
