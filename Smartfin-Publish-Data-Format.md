@@ -2,15 +2,15 @@
 - session: refers to the time interval when fin starts recording to when the fin stops recording (i.e. surf session), also a single file of data on the fin
 - ensemble: referring to each "point", since each "point" may contain multiple discrete "measurements".  There are multiple ensemble types (corresponding to different IDs such as Temp, IMU, GPS, Temp+IMU, Battery, etc.) that occur at various rates.
 - measurement: a specific sensor value
-- packet: raw binary blob of max 496 bytes containing at least 1 ensemble.
-- record: base85/base64 encoded packet.  We would like to avoid Event because it has a technical definition when we think about task scheduling and programming.
+- packet: raw binary blob of max 768 bytes containing at least 1 ensemble.
+- record: base64 encoded packet.  We would like to avoid Event because it has a technical definition when we think about task scheduling and programming.
 
 # Requirements
-Smartfin Records MUST consist of binary data (Smartfin Packet) encoded in Base85.  All data format specifications in this document are referencing the raw binary format (not Base85 encoded).
+Smartfin Records MUST consist of binary data (Smartfin Packet) encoded in base64url (per [RFC 4648 §5](https://datatracker.ietf.org/doc/html/rfc4648#section-5)).  All data format specifications in this document are referencing the raw binary format (not base64url encoded).
 
-Packets MUST NOT exceed 496 bytes due to the limitation of the Particle publish API.  This results in a maximum base85 encoded Record of 620 characters.
+Packets MUST NOT exceed 768 bytes due to the limitation of the Particle publish API.  This results in a maximum base64url encoded Record of 1024 characters.
 
-Packets MUST consist of concatenated ensembles followed by zero padding to reach the 496 byte packet size.
+Packets MUST consist of concatenated ensembles.  Packets MAY contain partial ensembles.  Records MUST be decoded to a binary blob before being reconstituted.
 
 Each ensemble MUST consist of a three byte (24-bit) header denoting the ensemble type and time followed by a variable length payload.  Ensemble types are defined below.
 
