@@ -43,7 +43,7 @@ Each ensemble MUST consist of a three byte (24-bit) header denoting the ensemble
 | 0x01           | Time MSB           | >U16 |
 
 Bitwise, this is as follows:
-- 23:20 - Time MSB
+- 23:20 - Time LSB
 - 19:16 - Data Type
 - 15:0 - Time MSB
 
