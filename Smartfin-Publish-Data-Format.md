@@ -40,7 +40,7 @@ Each ensemble MUST consist of a three byte (24-bit) header denoting the ensemble
 | Message Offset | Description        | Type |
 |----------------|--------------------|------|
 | 0x00           | Data Type/Time LSB | U8   |
-| 0x01           | Time MSB           | >U16 |
+| 0x01           | Time MSB           | <U16 |
 
 Bitwise, this is as follows:
 - 23:20 - Time LSB
@@ -74,13 +74,19 @@ The 20 bit Data Block Time field represents the time in tenths of a second since
 | Text                      | 15          | Variable            |
 
 ## Temperature (0x01)
-| Payload Offset | Description     | Type |
-|----------------|-----------------|------|
-| 0x00           | Raw Temperature | >S16 |
+| Payload Offset | Description        | Type |
+|----------------|--------------------|------|
+| 0x00           | Scaled Temperature | <S16 |
+| 0x02           | Water Detect       | U8   |
 
-There are two temperature sensor sources.  If the temperature source is from the IMU, then the scaled temperature can be retrieved with RAW_TEMP / 333.87 + 21.0.  Otherwise, the scaled temperature can be retrieved with RAW_TEMP / 128.0.
+Old design: 
+> There are two temperature sensor sources.  If the temperature source is from the IMU, then the scaled temperature can be retrieved with RAW_TEMP / 333.87 + 21.0.  Otherwise, the scaled temperature can be retrieved with RAW_TEMP / 128.0.
+> 
+> If the temperature is < 0, then the water detect pin did not detect water, and the real temperature in degrees C is SCALED_TEMP + 100.  Otherwise, the water detect pin did detect water, and the real temperature in degrees C is SCALED_TEMP.
 
-If the temperature is < 0, then the water detect pin did not detect water, and the real temperature in degrees C is SCALED_TEMP + 100.  Otherwise, the water detect pin did detect water, and the real temperature in degrees C is SCALED_TEMP.
+Current design:
+
+Scaled temperature is Q7 encoded Celsius (scaled temp = actual temp * 128).
 
 ## IMU (0x02)
 | Payload Offset | Description        | Type |
@@ -97,10 +103,11 @@ Undefined
 ## Temperature + IMU (0x04)
 | Payload Offset | Description        | Type |
 |----------------|--------------------|------|
-| 0x00           | Raw Temperature    | >S16 |
-| 0x02           | Raw X Acceleration | S8   |
-| 0x03           | Raw Y Acceleration | S8   |
-| 0x04           | Raw Z Acceleration | S8   |
+| 0x00           | Scaled Temperature | <S16 |
+| 0x02           | Water Detect       | U8   |
+| 0x03           | Raw X Acceleration | S8   |
+| 0x04           | Raw Y Acceleration | S8   |
+| 0x05           | Raw Z Acceleration | S8   |
 
 See Data ID 0x01 and 0x02 for descriptions of the data fields.
 
@@ -110,40 +117,42 @@ Undefined
 ## Temperature + IMU + GPS (0x06)
 | Payload Offset | Description           | Type |
 |----------------|-----------------------|------|
-| 0x00           | Raw Temperature       | >S16 |
-| 0x02           | Raw X Acceleration    | S8   |
-| 0x03           | Raw Y Acceleration    | S8   |
-| 0x04           | Raw Z Acceleration    | S8   |
-| 0x05           | Latitude (deg * 1e6)  | >S32 |
-| 0x09           | Longitude (deg * 1e6) | >S32 |
+| 0x00           | Scaled Temperature    | <S16 |
+| 0x02           | Water Detect          | U8   |
+| 0x03           | Raw X Acceleration    | S8   |
+| 0x04           | Raw Y Acceleration    | S8   |
+| 0x05           | Raw Z Acceleration    | S8   |
+| 0x06           | Latitude (deg * 1e6)  | <S32 |
+| 0x0A           | Longitude (deg * 1e6) | <S32 |
 
 See Data ID 0x01 and 0x02 for descriptions of the temperature and acceleration data fields.
 
 ## Battery (0x07)
 | Payload Offset | Description          | Type |
 |----------------|----------------------|------|
-| 0x00           | Battery Voltage (mV) | >U16 |
+| 0x00           | Battery Voltage (mV) | <U16 |
 
 ## Temperature + Epoch (0x08)
 | Payload Offset | Description                     | Type |
 |----------------|---------------------------------|------|
-| 0x00           | Raw Temperature                 | >S16 |
-| 0x02           | Time (seconds since Unix epoch) | >U32 |
+| 0x00           | Scaled Temperature              | <S16 |
+| 0x02           | Water Detect                    | U8   |
+| 0x03           | Time (seconds since Unix epoch) | <U32 |
 
 See Data ID 0x01 for description of the raw temperature data field
 
 ## IMUx3 (0x09)
 | Payload Offset | Description               | Type |
 |----------------|---------------------------|------|
-| 0x00           | Scaled X Acceleration     | >S16 |
-| 0x02           | Scaled Y Acceleration     | >S16 |
-| 0x04           | Scaled Z Acceleration     | >S16 |
-| 0x06           | Scaled X Angular Velocity | >S16 |
-| 0x08           | Scaled Y Angular Velocity | >S16 |
-| 0x0A           | Scaled Z Angular Velocity | >S16 |
-| 0x0C           | Scaled X Magnetic Field   | >S16 |
-| 0x0E           | Scaled Y Magnetic Field   | >S16 |
-| 0x10           | Scaled Z Magnetic Field   | >S16 |
+| 0x00           | Scaled X Acceleration     | <S16 |
+| 0x02           | Scaled Y Acceleration     | <S16 |
+| 0x04           | Scaled Z Acceleration     | <S16 |
+| 0x06           | Scaled X Angular Velocity | <S16 |
+| 0x08           | Scaled Y Angular Velocity | <S16 |
+| 0x0A           | Scaled Z Angular Velocity | <S16 |
+| 0x0C           | Scaled X Magnetic Field   | <S16 |
+| 0x0E           | Scaled Y Magnetic Field   | <S16 |
+| 0x10           | Scaled Z Magnetic Field   | <S16 |
 
 Accelerations are in g scaled to Q14 (scaled up by 16384).  ACC = SCALED_ACC / 16384.
 
@@ -154,49 +163,50 @@ Magnetic field in uT is MAG = SCALED_MAG * 0.15
 ## Temperature + IMUx3 (0x0A)
 | Payload Offset | Description               | Type |
 |----------------|---------------------------|------|
-| 0x00           | Raw Temperature           | >S16 |
-| 0x02           | Scaled X Acceleration     | >S16 |
-| 0x04           | Scaled Y Acceleration     | >S16 |
-| 0x06           | Scaled Z Acceleration     | >S16 |
-| 0x08           | Scaled X Angular Velocity | >S16 |
-| 0x0A           | Scaled Y Angular Velocity | >S16 |
-| 0x0C           | Scaled Z Angular Velocity | >S16 |
-| 0x0E           | Scaled X Magnetic Field   | >S16 |
-| 0x10           | Scaled Y Magnetic Field   | >S16 |
-| 0x12           | Scaled Z Magnetic Field   | >S16 |
-
+| 0x00           | Scaled Temperature        | <S16 |
+| 0x02           | Water Detect              | U8   |
+| 0x03           | Scaled X Acceleration     | <S16 |
+| 0x05           | Scaled Y Acceleration     | <S16 |
+| 0x07           | Scaled Z Acceleration     | <S16 |
+| 0x09           | Scaled X Angular Velocity | <S16 |
+| 0x0B           | Scaled Y Angular Velocity | <S16 |
+| 0x0D           | Scaled Z Angular Velocity | <S16 |
+| 0x0F           | Scaled X Magnetic Field   | <S16 |
+| 0x11           | Scaled Y Magnetic Field   | <S16 |
+| 0x13           | Scaled Z Magnetic Field   | <S16 |
 See Data ID 0x01 and 0x09 for descriptions of data fields.
 
 ## Temperature + IMUx3 + GPS (0x0B)
 | Payload Offset | Description               | Type |
 |----------------|---------------------------|------|
-| 0x00           | Raw Temperature           | >S16 |
-| 0x02           | Scaled X Acceleration     | >S16 |
-| 0x04           | Scaled Y Acceleration     | >S16 |
-| 0x06           | Scaled Z Acceleration     | >S16 |
-| 0x08           | Scaled X Angular Velocity | >S16 |
-| 0x0A           | Scaled Y Acceleration     | >S16 |
-| 0x0C           | Scaled Z Acceleration     | >S16 |
-| 0x0E           | Scaled X Magnetic Field   | >S16 |
-| 0x10           | Scaled Y Magnetic Field   | >S16 |
-| 0x12           | Scaled Z Magnetic Field   | >S16 |
-| 0x14           | Latitude (deg * 1e6)      | >S32 |
-| 0x18           | Longitude (deg * 1e6)     | >S32 |
+| 0x00           | Scaled Temperature        | <S16 |
+| 0x02           | Water Detect              | U8   |
+| 0x03           | Scaled X Acceleration     | <S16 |
+| 0x05           | Scaled Y Acceleration     | <S16 |
+| 0x07           | Scaled Z Acceleration     | <S16 |
+| 0x09           | Scaled X Angular Velocity | <S16 |
+| 0x0B           | Scaled Y Acceleration     | <S16 |
+| 0x0D           | Scaled Z Acceleration     | <S16 |
+| 0x0F           | Scaled X Magnetic Field   | <S16 |
+| 0x11           | Scaled Y Magnetic Field   | <S16 |
+| 0x13           | Scaled Z Magnetic Field   | <S16 |
+| 0x15           | Latitude (deg * 1e6)      | <S32 |
+| 0x19           | Longitude (deg * 1e6)     | <S32 |
 
 See Data ID 0x01 and 0x09 for descriptions of temperature and IMU data fields.
 
 ## High Data Rate IMU (0x0C)
 | Payload Offset | Description               | Type |
 |----------------|---------------------------|------|
-| 0x00           | X Acceleration (Q14)      | >S16 |
-| 0x02           | Y Acceleration (Q14)      | >S16 |
-| 0x04           | Z Acceleration (Q14)      | >S16 |
-| 0x06           | X Angular Velocity (Q7)   | >S16 |
-| 0x08           | Y Angular Velocity (Q7)   | >S16 |
-| 0x0a           | Z Angular Velocity (Q7)   | >S16 |
-| 0x0c           | X Magnetic Field (Q3)     | >S16 |
-| 0x0e           | Y Magnetic Field (Q3)     | >S16 |
-| 0x10           | Z Magnetic Field (Q3)     | >S16 |
+| 0x00           | X Acceleration (Q14)      | <S16 |
+| 0x02           | Y Acceleration (Q14)      | <S16 |
+| 0x04           | Z Acceleration (Q14)      | <S16 |
+| 0x06           | X Angular Velocity (Q7)   | <S16 |
+| 0x08           | Y Angular Velocity (Q7)   | <S16 |
+| 0x0a           | Z Angular Velocity (Q7)   | <S16 |
+| 0x0c           | X Magnetic Field (Q3)     | <S16 |
+| 0x0e           | Y Magnetic Field (Q3)     | <S16 |
+| 0x10           | Z Magnetic Field (Q3)     | <S16 |
 
 Accelerations are in m/s^2 scaled to Q14 (scaled up by 16384). ACC = SCALED_ACC / 16384.
 
