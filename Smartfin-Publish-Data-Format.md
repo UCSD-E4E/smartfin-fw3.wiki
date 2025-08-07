@@ -208,7 +208,7 @@ See Data ID 0x01 and 0x09 for descriptions of temperature and IMU data fields.
 | 0x0e           | Y Magnetic Field (Q3)     | <S16 |
 | 0x10           | Z Magnetic Field (Q3)     | <S16 |
 
-Accelerations are in m/s^2 scaled to Q14 (scaled up by 16384). ACC = SCALED_ACC / 16384. This has a range of approximately +/- 2 m/s^2.
+Accelerations are in m/s^2 scaled to Q14 (scaled up by 16384). ACC = SCALED_ACC / 16384. This has a range of approximately +/- 2 m/s^2 with a resolution of 1e-5 m/s^2.
 
 Angular velocity in degrees per second scaled to Q7 (scaled up by 128). ANG_VEL = SCALED_ANG_VEL / 128. This has a range of approximately +/- 256 deg/s
 
