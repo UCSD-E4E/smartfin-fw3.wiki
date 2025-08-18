@@ -198,9 +198,9 @@ See Data ID 0x01 and 0x09 for descriptions of temperature and IMU data fields.
 ## High Data Rate IMU (0x0C)
 | Payload Offset | Description               | Type |
 |----------------|---------------------------|------|
-| 0x00           | X Acceleration (Q14)      | <S16 |
-| 0x02           | Y Acceleration (Q14)      | <S16 |
-| 0x04           | Z Acceleration (Q14)      | <S16 |
+| 0x00           | X Acceleration (Q10)      | <S16 |
+| 0x02           | Y Acceleration (Q10)      | <S16 |
+| 0x04           | Z Acceleration (Q10)      | <S16 |
 | 0x06           | X Angular Velocity (Q7)   | <S16 |
 | 0x08           | Y Angular Velocity (Q7)   | <S16 |
 | 0x0a           | Z Angular Velocity (Q7)   | <S16 |
@@ -208,11 +208,11 @@ See Data ID 0x01 and 0x09 for descriptions of temperature and IMU data fields.
 | 0x0e           | Y Magnetic Field (Q3)     | <S16 |
 | 0x10           | Z Magnetic Field (Q3)     | <S16 |
 
-Accelerations are in m/s^2 scaled to Q14 (scaled up by 16384). ACC = SCALED_ACC / 16384. This has a range of approximately +/- 2 m/s^2 with a resolution of 1e-5 m/s^2.
+Accelerations are in m/s^2 scaled to Q14 (scaled up by 1024). ACC = SCALED_ACC / 1024. This has a range of approximately +/- 32 m/s^2 with a resolution of 1e-3 m/s^2.
 
-Angular velocity in degrees per second scaled to Q7 (scaled up by 128). ANG_VEL = SCALED_ANG_VEL / 128. This has a range of approximately +/- 256 deg/s
+Angular velocity in degrees per second scaled to Q7 (scaled up by 128). ANG_VEL = SCALED_ANG_VEL / 128. This has a range of approximately +/- 256 deg/s with a resolution of approximately 1e-2 deg/s.
 
-Magnetic field in uT scaled to Q3 (scaled up by 8). MAG = SCALED_MAG / 8. This has a range of approximately +/- 4 mT.
+Magnetic field in uT scaled to Q3 (scaled up by 8). MAG = SCALED_MAG / 8. This has a range of approximately +/- 4 mT with a resolution of approximately 0.1 uT.
 
 ## Text (0x0F)
 | Payload Offset | Description       | Type |
